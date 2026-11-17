@@ -185,7 +185,7 @@
   color: var(--color-text-light);
   text-decoration: none;
   font-family: 'Vazirmatn', sans-serif;
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 500;
   border-radius: var(--radius-sm);
   transition: all var(--transition-fast);
@@ -853,8 +853,8 @@
 }
 
 .mobile-login-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .mobile-cart-btn {
@@ -870,8 +870,8 @@
 }
 
 .mobile-cart-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 25px;
+  height: 25px;
 }
 
 .mobile-cart-btn .cart-badge {
