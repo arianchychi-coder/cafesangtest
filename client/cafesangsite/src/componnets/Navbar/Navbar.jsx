@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { useLocation, Link } from "react-router-dom";
 import "./Navbar.css";
 
 const Navbar = () => {
@@ -43,14 +44,33 @@ const Navbar = () => {
     e.preventDefault();
   };
 
-  const navLinks = [
-    { label: "صفحه اصلی", href: "#", active: true },
-    { label: "فروشگاه", href: "#", hasDropdown: true },
-    { label: "فروشندگان", href: "#" },
-    { label: "صادرات", href: "#" },
-    { label: "مجله سنگ", href: "#" },
-    { label: "درباره ما", href: "#" },
-  ];
+ const navLinks = [
+  { label: "صفحه اصلی", href: "/", match: ["/"] },
+  {
+    label: "فروشگاه",
+    href: "/shop",
+    hasDropdown: true,
+    match: ["/shop"]
+  },
+  {
+    label: "محصولات",
+    href: "/products",
+    match: ["/products"]
+  },
+  {
+    label: "درباره ما",
+    href: "/about",
+    match: ["/about"]
+  }
+];
+
+const isLinkActive = (link) => {
+  return link.match.some(
+    (path) =>
+      currentPath === path ||
+      (path !== "/" && currentPath.startsWith(path + "/"))
+  );
+};
 
   const shopDropdownItems = [
     { label: "سنگ ساختمانی", href: "#" },
@@ -82,6 +102,10 @@ const Navbar = () => {
     </svg>
   );
 
+
+  const location = useLocation();
+const currentPath = location.pathname;
+
   return (
     <header className={`navbar-wrapper ${scrolled ? "navbar-scrolled" : ""}`}>
       <nav className="navbar-main" dir="rtl">
@@ -99,44 +123,77 @@ const Navbar = () => {
           </a>
 
           {/* ===== DESKTOP NAV LINKS ===== */}
-          <ul className="navbar-links">
-            {navLinks.map((link, index) => (
-              <li
-                key={index}
-                className={`nav-item ${link.active ? "active" : ""} ${link.hasDropdown ? "has-dropdown" : ""}`}
-                ref={link.hasDropdown ? shopDropdownRef : null}
-              >
-                <a
-                  href={link.href}
-                  className="nav-link"
-                  onClick={(e) => {
-                    if (link.hasDropdown) {
-                      e.preventDefault();
-                      setShopDropdownOpen(!shopDropdownOpen);
-                    } else {
-                      handlePreventNavigate(e);
-                    }
-                  }}
-                >
-                  {link.label}
-                  {link.hasDropdown && (
-                    <svg className={`dropdown-arrow ${shopDropdownOpen ? "rotated" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M6 9l6 6 6-6" />
-                    </svg>
-                  )}
+          
+<ul className="navbar-links">
+
+  {navLinks.map((link, index) => {
+
+    const active = isLinkActive(link);
+
+    return (
+      <li
+        key={index}
+        className={`
+          nav-item
+          ${active ? "active" : ""}
+          ${link.hasDropdown ? "has-dropdown" : ""}
+        `}
+        ref={link.hasDropdown ? shopDropdownRef : null}
+      >
+
+        <a
+          href={link.href}
+          className="nav-link"
+          aria-current={active ? "page" : undefined}
+          onClick={(e) => {
+            if (link.hasDropdown) {
+              e.preventDefault();
+              setShopDropdownOpen(!shopDropdownOpen);
+            }
+          }}
+        >
+
+          {link.label}
+
+          {link.hasDropdown && (
+            <svg
+              className={`dropdown-arrow ${
+                shopDropdownOpen ? "rotated" : ""
+              }`}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          )}
+
+        </a>
+
+        {link.hasDropdown && shopDropdownOpen && (
+          <ul className="dropdown-menu">
+
+            {shopDropdownItems.map((item, i) => (
+              <li key={i}>
+                <a href={item.href}>
+                  {item.label}
                 </a>
-                {link.hasDropdown && shopDropdownOpen && (
-                  <ul className="dropdown-menu">
-                    {shopDropdownItems.map((item, i) => (
-                      <li key={i}>
-                        <a href={item.href} onClick={handlePreventNavigate}>{item.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </li>
             ))}
+
           </ul>
+        )}
+
+      </li>
+    );
+
+  })}
+
+</ul>
+
 
           {/* ===== LEFT ACTIONS ===== */}
           <div className="navbar-actions">
