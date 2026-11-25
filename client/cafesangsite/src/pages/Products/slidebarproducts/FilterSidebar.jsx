@@ -1,5 +1,5 @@
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 import "./FilterSidebar.css";
 
 const FilterSidebar = ({ onApply }) => {
@@ -111,8 +111,34 @@ const FilterSidebar = ({ onApply }) => {
     });
   };
 
+
+
+  const sidebarRef = useRef(null);
+
+useEffect(() => {
+  const sidebar = sidebarRef.current;
+  if (!sidebar) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.isIntersecting) {
+        sidebar.classList.add("filter-is-visible");
+      } else {
+        sidebar.classList.remove("filter-is-visible");
+      }
+    },
+    {
+      threshold: 0.15,
+    }
+  );
+
+  observer.observe(sidebar);
+
+  return () => observer.disconnect();
+}, []);
+
   return (
-    <aside className="filter-sidebar" dir="rtl">
+    <aside className="filter-sidebar" dir="rtl" ref={sidebarRef}>
 
       {/* Header */}
       <div className="filter-header">

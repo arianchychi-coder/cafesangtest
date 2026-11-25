@@ -1,0 +1,210 @@
+
+.aboutusdessc_page {
+    width: 100%;
+    background: black;
+    padding: 25px 20px;
+    box-sizing: border-box;
+    height: 50vh;
+}
+
+.aboutusdesc_hero{
+    height: 50vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.aboutusdesc-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.aboutusdesc_baner {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    
+    background: #fbf5eb;
+    border-radius: 22px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* خطوط تزئینی پس زمینه */
+.aboutusdesc_baner::after {
+    content: "";
+    position: absolute;
+    left: -40px;
+    top: -70px;
+    width: 220px;
+    height: 350px;
+    pointer-events: none;
+    opacity: 0.35;
+    background:
+      repeating-radial-gradient(
+        ellipse at 100% 0%,
+        transparent 0px,
+        transparent 17px,
+        #ddc9a8 18px,
+        transparent 19px,
+        transparent 29px
+      );
+}
+
+/* بخش اطلاعات سمت راست */
+.aboutusdesc-rigth-baner {
+    position: relative;
+    z-index: 1;
+    width: 57%;
+    padding: 12px 30px 12px 20px;
+    box-sizing: border-box;
+    text-align: right;
+}
+
+.aboutusdesc-rigth-baner h2 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 5px;
+    color: #a77e3c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.aboutusdesc-rigth-baner h2::before,
+.aboutusdesc-rigth-baner h2::after {
+    content: "";
+    width: 45px;
+    height: 2px;
+    background: #d5b77d;
+}
+
+.aboutusdesc-name {
+    display: block;
+    color: #171412;
+    font-size: 31px;
+    font-weight: 900;
+    margin-bottom: 9px;
+}
+
+.aboutusdesc-rigth-info {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.aboutusdesc-line {
+    flex-shrink: 0;
+    width: 4px;
+    background: #d0a84e;
+    border-radius: 10px;
+}
+
+.aboutusdesc-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 7px;
+    width: 100%;
+}
+
+.aboutusdesc-details p {
+    position: relative;
+    margin: 0;
+    padding-right: 13px;
+    color: #49433c;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.aboutusdesc-details p::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    background: #c69c42;
+    border-radius: 50%;
+}
+
+/* تصویر سمت چپ */
+.aboutusdesc-left-baner {
+    position: relative;
+    width: 43%;
+    height: 230px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.aboutusdesc-left-baner img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 25%;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+}
+
+/* ریسپانسیو */
+@media (max-width: 768px) {
+
+    .aboutusdessc_page {
+        padding: 15px;
+    }
+
+    .aboutusdesc_baner {
+        flex-direction: column;
+        border-radius: 16px;
+    }
+
+    .aboutusdesc-rigth-baner {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .aboutusdesc-name {
+        font-size: 25px;
+    }
+
+    .aboutusdesc-rigth-baner h2 {
+        font-size: 13px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 12px;
+    }
+
+    .aboutusdesc-left-baner {
+        order: 2;
+        width: 100%;
+        height: 240px;
+        border-radius: 0;
+    }
+
+    .aboutusdesc-left-baner img {
+        clip-path: none;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .aboutusdesc-name {
+        font-size: 22px;
+    }
+
+    .aboutusdesc-rigth-baner {
+        padding: 20px 15px;
+    }
+
+    .aboutusdesc-details p {
+        font-size: 11px;
+    }
+}

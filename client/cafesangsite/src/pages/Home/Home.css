@@ -1574,3 +1574,33 @@ svg {
   line-height: 12px;
 }
 
+/* Smooth image reveal */
+
+.mine-banner-image img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mine-banner:hover .mine-banner-image img {
+  transform: scale(1.035);
+}
+
+/* Category card hover */
+
+.category-card {
+  transition:
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.category-card:hover {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .mine-banner-image img,
+  .category-card {
+    transition: none !important;
+  }
+}

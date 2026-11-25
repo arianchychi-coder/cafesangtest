@@ -182,3 +182,87 @@ img{
     font-size: 1.4rem;
     font-weight: 600;
 }
+
+
+
+
+/* ================================
+   PRODUCTS SECTION MOTION
+================================ */
+
+/* Initial state */
+
+.products-mid > * {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(.2,.8,.2,1);
+}
+
+/* Active section */
+
+.products-mid.products-is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Sidebar */
+
+.products-mid > :first-child {
+    transition-delay: 0.1s;
+}
+
+/* Product area */
+
+.products-products {
+    transition-delay: 0.25s;
+}
+
+/* Product toolbar */
+
+.products-product-top-filter {
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+/* Product cards */
+
+.products-box {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.products-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+}
+
+/* Product images */
+
+.products-box img {
+    transition: transform 0.6s cubic-bezier(.2,.8,.2,1);
+}
+
+.products-box:hover img {
+    transform: scale(1.04);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .products-mid,
+    .products-mid *,
+    .products-mid *::before,
+    .products-mid *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .products-mid > * {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

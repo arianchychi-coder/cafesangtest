@@ -9,6 +9,7 @@ import { FaArrowLeft, FaShoppingCart } from "react-icons/fa";
 
 
 import { AnimatePresence, motion } from "framer-motion";
+import ConsultationBanner from "../AboutUs/ConsultationBanner/ConsultationBanner";
 
 function Home() {
   // =========================
@@ -282,24 +283,23 @@ function Home() {
   ];
 
   useEffect(() => {
-    const element = categoriesRef.current;
+  const element = productsRef.current;
 
-    if (!element) return;
+  if (!element) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setCategoriesVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 }
-    );
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      setProductsVisible(entry.isIntersecting);
+    },
+    {
+      threshold: 0.1,
+    }
+  );
 
-    observer.observe(element);
+  observer.observe(element);
 
-    return () => observer.disconnect();
-  }, []);
+  return () => observer.disconnect();
+}, []);
 
   const handleCategoryPreventNavigate = (e) => e.preventDefault();
 
@@ -666,7 +666,7 @@ function Home() {
   className="categories-grid"
   initial="hidden"
   whileInView="visible"
-  viewport={{ once: true, amount: 0.15 }}
+  viewport={{ once: false, amount: 0.15 }}
   variants={{
     hidden: {},
     visible: {
@@ -795,18 +795,10 @@ function Home() {
 
           
 <motion.div
-  className="products-grid"
+   className="products-grid"
   initial="hidden"
   whileInView="visible"
-  viewport={{ once: true, amount: 0.1 }}
-  variants={{
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.12
-      }
-    }
-  }}
+  viewport={{ once: false, amount: 0.1 }}
 >
 
   {products.map((product) => {
@@ -963,7 +955,15 @@ function Home() {
           Description Hero
       ========================= */}
 
-      <section className="description-hero" dir="rtl">
+      <motion.section  className="description-hero"
+  dir="rtl"
+  initial={{ opacity: 0, y: 45 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: false, amount: 0.2 }}
+  transition={{
+    duration: 0.9,
+    ease: [0.22, 1, 0.36, 1]
+  }}>
         <div className="description-background">
           <div className="description-container">
             <div className="description-title">
@@ -982,9 +982,18 @@ function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      <section className="mine-banner">
+      <motion.section
+  className="mine-banner"
+  initial={{ opacity: 0, y: 45 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: false, amount: 0.2 }}
+  transition={{
+    duration: 1,
+    ease: [0.22, 1, 0.36, 1]
+  }}
+>
 
       {/* Image Section */}
       <div className="mine-banner-image">
@@ -1020,8 +1029,9 @@ function Home() {
         </a>
 
       </div>
-    </section>
+    </motion.section>
 
+<ConsultationBanner/>
       <Footer />
     </main>
   );

@@ -944,3 +944,104 @@
     animation: none !important;
   }
 }
+
+
+/* ==============================
+   FILTER SIDEBAR SCROLL ANIMATION
+============================== */
+
+.filter-sidebar {
+  opacity: 0;
+  transform: translateY(35px);
+
+  transition:
+    opacity 0.8s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ورود سایدبار */
+
+.filter-sidebar.filter-is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* هدر */
+
+.filter-sidebar .filter-header {
+  opacity: 0;
+  transform: translateY(20px);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.filter-sidebar.filter-is-visible .filter-header {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+/* بخش‌های فیلتر */
+
+.filter-sidebar .filter-section {
+  opacity: 0;
+  transform: translateY(22px);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.filter-sidebar.filter-is-visible .filter-section {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.filter-sidebar.filter-is-visible .filter-section:nth-of-type(2) {
+  transition-delay: 0.2s;
+}
+
+.filter-sidebar.filter-is-visible .filter-section:nth-of-type(3) {
+  transition-delay: 0.3s;
+}
+
+.filter-sidebar.filter-is-visible .filter-section:nth-of-type(4) {
+  transition-delay: 0.4s;
+}
+
+/* دکمه اعمال فیلتر */
+
+.filter-sidebar .filter-footer {
+  opacity: 0;
+  transform: translateY(18px);
+
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.filter-sidebar.filter-is-visible .filter-footer {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.5s;
+}
+
+/* رعایت تنظیمات کاهش حرکت */
+
+@media (prefers-reduced-motion: reduce) {
+  .filter-sidebar,
+  .filter-sidebar * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .filter-sidebar,
+  .filter-sidebar .filter-header,
+  .filter-sidebar .filter-section,
+  .filter-sidebar .filter-footer {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -59,8 +59,8 @@ const Navbar = () => {
   },
   {
     label: "درباره ما",
-    href: "/about",
-    match: ["/about"]
+    href: "/aboutus",
+    match: ["/aboutus"]
   }
 ];
 

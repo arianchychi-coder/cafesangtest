@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import FilterSidebar from "./slidebarproducts/FilterSidebar";
@@ -14,6 +14,7 @@ import {
 import StoneBanner from "./heroproducts/StoneBanner";
 import Navbar from "../../componnets/Navbar/Navbar";
 import Footer from "../../componnets/Footer/Footer";
+import ConsultationBanner from "../AboutUs/ConsultationBanner/ConsultationBanner";
 
 function Products() {
   const [isOpen, setIsOpen] = useState(false);
@@ -136,6 +137,33 @@ function Products() {
     });
   };
 
+
+
+  const productsSectionRef = useRef(null);
+
+useEffect(() => {
+    const section = productsSectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+            if (entry.isIntersecting) {
+                section.classList.add("products-is-visible");
+            } else {
+                section.classList.remove("products-is-visible");
+            }
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+}, []);
+
   return (
     <section className="products-page" dir="rtl">
 
@@ -150,7 +178,7 @@ function Products() {
           <StoneBanner />
 
           {/* Filter Section */}
-          <section className="products-mid">
+          <section className="products-mid" ref={productsSectionRef}>
 
             {/* Sidebar */}
             <FilterSidebar onApply={setActiveFilters} />
@@ -380,6 +408,10 @@ function Products() {
             </div>
 
           </section>
+
+          
+
+          <ConsultationBanner/>
 
           {/* Footer */}
           <Footer />
