@@ -152,14 +152,14 @@ function Home() {
   const [categoriesVisible, setCategoriesVisible] = useState(false);
 
   const FALLBACK_IMAGE =
-    "https://images.pexels.com/photos/39429359/pexels-photo-39429359.jpeg?auto=compress&cs=tinysrgb&w=600";
+    "https://image.pexels.com/photos/39429359/pexels-photo-39429359.jpeg?auto=compress&cs=tinysrgb&w=600";
 
   const categories = [
     {
       id: 1,
       title: "سنگ ساختمانی",
       image:
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=500&q=80",
+        "https://image.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=500&q=80",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -180,7 +180,7 @@ function Home() {
       id: 2,
       title: "سنگ‌های دکوراتیو",
       image:
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80",
+        "https://image.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -201,7 +201,7 @@ function Home() {
       id: 3,
       title: "مصنوعات سنگی",
       image:
-        "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=500&q=80",
+        "https://image.unsplash.com/photo-1600566752355-35792bedcfea?w=500&q=80",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -222,7 +222,7 @@ function Home() {
       id: 4,
       title: "مبلمان سنگی",
       image:
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=500&q=80",
+        "https://image.unsplash.com/photo-1600585154526-990dced4db0d?w=500&q=80",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -243,7 +243,7 @@ function Home() {
       id: 5,
       title: "کانی‌ها و سنگ‌های طبیعی",
       image:
-        "https://images.pexels.com/photos/37924947/pexels-photo-37924947.jpeg?auto=compress&cs=tinysrgb&w=600",
+        "https://image.pexels.com/photos/37924947/pexels-photo-37924947.jpeg?auto=compress&cs=tinysrgb&w=600",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -264,7 +264,7 @@ function Home() {
       id: 6,
       title: "تجهیزات و ملزومات سنگ",
       image:
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80",
+        "https://image.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -340,7 +340,7 @@ function Home() {
       price: "۱۲,۵۰۰,۰۰۰",
       unit: "متری",
       image:
-        "https://images.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/5f00c253e-37f1-48b0-b7ff-214a7b502ffa1762.png",
+        "https://image.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/5f00c253e-37f1-48b0-b7ff-214a7b502ffa1762.png",
     },
     {
       id: 3,
@@ -349,7 +349,7 @@ function Home() {
       price: "۴,۲۰۰,۰۰۰",
       unit: "متری",
       image:
-        "https://images.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/4f00c253e-37f1-48b0-b7ff-214a7b502ffa9457.png",
+        "https://image.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/4f00c253e-37f1-48b0-b7ff-214a7b502ffa9457.png",
     },
     {
       id: 4,
@@ -358,7 +358,7 @@ function Home() {
       price: "۷,۶۰۰,۰۰۰",
       unit: "متری",
       image:
-        "https://images.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/2f00c253e-37f1-48b0-b7ff-214a7b502ffa7741.png",
+        "https://image.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/2f00c253e-37f1-48b0-b7ff-214a7b502ffa7741.png",
     },
     {
       id: 5,
@@ -367,7 +367,7 @@ function Home() {
       price: "۱۵,۹۰۰,۰۰۰",
       unit: "متری",
       image:
-        "https://images.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/1f00c253e-37f1-48b0-b7ff-214a7b502ffa2317.png",
+        "https://image.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/1f00c253e-37f1-48b0-b7ff-214a7b502ffa2317.png",
     },
     {
       id: 6,
@@ -376,7 +376,7 @@ function Home() {
       price: "۳,۹۸۰,۰۰۰",
       unit: "تومان",
       image:
-        "https://images.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/7f00c253e-37f1-48b0-b7ff-214a7b502ffa2009.png",
+        "https://image.qwenlm.ai/public_source/7f9e9d8a-8b2d-4b2a-9031-2dd8132b2c3b/7f00c253e-37f1-48b0-b7ff-214a7b502ffa2009.png",
     },
   ];
 
