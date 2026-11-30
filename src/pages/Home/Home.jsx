@@ -159,7 +159,7 @@ function Home() {
       id: 1,
       title: "سنگ ساختمانی",
       image:
-        "https://image.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=500&q=80",
+        "/images/Marble Block in a Rugged Quarry.webp",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -180,7 +180,7 @@ function Home() {
       id: 2,
       title: "سنگ‌های دکوراتیو",
       image:
-        "https://image.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80",
+        "/images/Luxurious Backlit Onyx Interior Display.webp",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -201,7 +201,7 @@ function Home() {
       id: 3,
       title: "مصنوعات سنگی",
       image:
-        "https://image.unsplash.com/photo-1600566752355-35792bedcfea?w=500&q=80",
+        "images/Polished Stone Crafts Still Life.webp",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -222,7 +222,7 @@ function Home() {
       id: 4,
       title: "مبلمان سنگی",
       image:
-        "https://image.unsplash.com/photo-1600585154526-990dced4db0d?w=500&q=80",
+        "images/Radiant Onyx Marble Showroom.webp",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -243,7 +243,7 @@ function Home() {
       id: 5,
       title: "کانی‌ها و سنگ‌های طبیعی",
       image:
-        "https://image.pexels.com/photos/37924947/pexels-photo-37924947.jpeg?auto=compress&cs=tinysrgb&w=600",
+        "/images/Natural Mineral Collection Display.webp",
       icon: (
         <svg
           viewBox="0 0 24 24"
@@ -264,7 +264,7 @@ function Home() {
       id: 6,
       title: "تجهیزات و ملزومات سنگ",
       image:
-        "https://image.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80",
+        "images/Stone Fabrication Workshop Tools.webp",
       icon: (
         <svg
           viewBox="0 0 24 24"
