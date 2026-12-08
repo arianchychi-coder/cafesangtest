@@ -91,6 +91,22 @@ const Footer = () => {
             </a>
           </div>
 
+
+           <div style={{width:"5rem",height:"100px",marginTop:"1rem"}}>
+    <a
+        referrerpolicy="origin"
+        target="_blank"
+        href="https://trustseal.enamad.ir/?id=9020793&Code=6sCqPoI3M2iptR6IAvSmvoGLHRuODucG">
+
+        <img
+            referrerpolicy="origin"
+            src="/images/Iranian E-Commerce Trust Badge.png"
+            alt="نماد اعتماد الکترونیکی"
+            style={{cursor:"pointer",width:"100%",height:"auto"}}
+        />
+    </a>
+                    </div>
+
         </div>
 
         {/* Quick Links */}
@@ -185,7 +201,7 @@ const Footer = () => {
       <div className="footer-bottom">
 
         <p>
-          کلیه حقوق این وب‌سایت متعلق به کافه معدن است © ۱۴۰۳
+          کلیه حقوق این وب‌سایت متعلق به کافه سنگ است © ۱۴۰۳
         </p>
 
         <p>

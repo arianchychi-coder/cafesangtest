@@ -71,11 +71,11 @@ export default function MiningHoldingBanner() {
             className="cm-holding-section__title"
           >
             هلدینگ
-            <span> کافه معدن</span>
+            <span> کافه سنگ</span>
           </h2>
 
           <p className="cm-holding-section__description">
-            هلدینگ کافه معدن در تمامی زمینه‌های وابسته به معدن و
+            هلدینگ کافه سنگ در تمامی زمینه‌های وابسته به معدن و
             صنعت در کنار شماست تا خیال شما از بابت همه مراحل
             راحت باشد.
           </p>

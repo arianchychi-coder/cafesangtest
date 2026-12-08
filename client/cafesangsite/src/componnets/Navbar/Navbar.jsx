@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLocation, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 const Navbar = () => {
@@ -10,6 +11,8 @@ const Navbar = () => {
   const [searchValue, setSearchValue] = useState("");
   const shopDropdownRef = useRef(null);
   const searchInputRef = useRef(null);
+
+  const navigate = useNavigate()
 
   // Scroll detection
   useEffect(() => {
@@ -61,6 +64,11 @@ const Navbar = () => {
     label: "درباره ما",
     href: "/aboutus",
     match: ["/aboutus"]
+  },
+  {
+    label: "تماس با ما",
+    href: "/callus",
+    match: ["/callus"]
   }
 ];
 
@@ -243,30 +251,87 @@ const currentPath = location.pathname;
             </a>
 
             {/* Creative Login Button */}
-            <a href="#" className="login-btn" onClick={handlePreventNavigate}>
-              <span className="login-btn-bg"></span>
-              <span className="login-btn-content">
-                <span className="login-icon-wrapper">
-                  <svg className="login-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4" />
-                    <polyline points="10 17 15 12 10 7" />
-                    <line x1="15" y1="12" x2="3" y2="12" />
-                  </svg>
-                </span>
-                <span className="login-text">ورود / ثبت‌نام</span>
-              </span>
-            </a>
+            <div className="login-menu">
+
+  <a href="/authpage" className="login-btn">
+    <span className="login-btn-bg"></span>
+
+    <span className="login-btn-content">
+      <span className="login-icon-wrapper">
+        <svg
+          className="login-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4" />
+          <polyline points="10 17 15 12 10 7" />
+          <line x1="15" y1="12" x2="3" y2="12" />
+        </svg>
+      </span>
+
+      <span className="login-text">ورود / ثبت‌نام</span>
+    </span>
+  </a>
+
+  <div className="login-dropdown">
+
+    <div className="login-dropdown-header">
+      <span>حساب کاربری</span>
+      <small>مدیریت حساب کافه معدن</small>
+    </div>
+
+    <a href="/account">
+      <span className="dropdown-icon">⌂</span>
+      <span>پیشخوان</span>
+      <span className="dropdown-arrow">‹</span>
+    </a>
+
+    <a href="/account/orders">
+      <span className="dropdown-icon">▤</span>
+      <span>سفارش‌های من</span>
+      <span className="dropdown-arrow">‹</span>
+    </a>
+
+    <a href="/account/favorites">
+      <span className="dropdown-icon">♡</span>
+      <span>علاقه‌مندی‌ها</span>
+      <span className="dropdown-arrow">‹</span>
+    </a>
+
+    <a href="/account/addresses">
+      <span className="dropdown-icon">⌖</span>
+      <span>آدرس‌های من</span>
+      <span className="dropdown-arrow">‹</span>
+    </a>
+
+    <a href="/account/profile">
+      <span className="dropdown-icon">♙</span>
+      <span>اطلاعات حساب کاربری</span>
+      <span className="dropdown-arrow">‹</span>
+    </a>
+
+  </div>
+
+</div>
 
             {/* Hamburger */}
-            <button
-              className={`hamburger ${mobileMenuOpen ? "open" : ""}`}
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="منو"
-            >
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
+            
+<button
+  type="button"
+  className={`hamburger ${mobileMenuOpen ? "open" : ""}`}
+  onClick={() => setMobileMenuOpen((prev) => !prev)}
+  aria-label={mobileMenuOpen ? "بستن منو" : "باز کردن منو"}
+  aria-expanded={mobileMenuOpen}
+>
+  <span></span>
+  <span></span>
+  <span></span>
+</button>
+
           </div>
         </div>
 
@@ -302,27 +367,61 @@ const currentPath = location.pathname;
             <input type="text" placeholder="جستجوی محصولات، فروشندگان ..." />
           </div>
 
-          {/* Mobile Nav Links */}
-          <ul className="mobile-nav-links">
-            {navLinks.map((link, index) => (
-              <li key={index} className={`mobile-nav-item ${link.active ? "active" : ""}`}>
-                <a href={link.href} onClick={handlePreventNavigate}>{link.label}</a>
-                {link.hasDropdown && (
-                  <ul className="mobile-dropdown">
-                    {shopDropdownItems.map((item, i) => (
-                      <li key={i}>
-                        <a href={item.href} onClick={handlePreventNavigate}>{item.label}</a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+          
+{/* Mobile Nav Links */}
+<ul className="mobile-nav-links" dir="rtl">
+  {navLinks.map((link, index) => {
+    const active = isLinkActive(link);
+
+    return (
+      <li
+        key={index}
+        className={`mobile-nav-item ${active ? "active" : ""}`}
+      >
+        <Link
+          to={link.href}
+          onClick={(e) => {
+            if (link.hasDropdown) {
+              e.preventDefault();
+              setShopDropdownOpen(!shopDropdownOpen);
+              return;
+            }
+
+            setMobileMenuOpen(false);
+          }}
+        >
+          {link.label}
+
+          {link.hasDropdown && (
+            <span className={`mobile-arrow ${shopDropdownOpen ? "rotated" : ""}`}>
+              ▾
+            </span>
+          )}
+        </Link>
+
+        {link.hasDropdown && shopDropdownOpen && (
+          <ul className="mobile-dropdown">
+            {shopDropdownItems.map((item, i) => (
+              <li key={i}>
+                <Link
+                  to={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
+        )}
+      </li>
+    );
+  })}
+</ul>
+
 
           {/* Mobile Actions */}
           <div className="mobile-actions">
-            <a href="#" className="mobile-login-btn" onClick={handlePreventNavigate}>
+            <a href="/authpage" className="mobile-login-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4" />
                 <polyline points="10 17 15 12 10 7" />

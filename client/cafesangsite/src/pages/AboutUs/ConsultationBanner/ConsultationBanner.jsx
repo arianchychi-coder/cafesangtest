@@ -122,7 +122,7 @@ export default function ConsultationBanner({ onSubmit }) {
 
       setStatus("success");
       setFeedback(
-        "تأیید شد؛ کارشناسان کافه معدن با شما تماس می‌گیرند."
+        "تأیید شد؛ کارشناسان کافه سنگ با شما تماس می‌گیرند."
       );
 
       setFieldErrors({});
@@ -142,7 +142,7 @@ export default function ConsultationBanner({ onSubmit }) {
     <div className="cm-consultation" dir="rtl">
       <section
         className="cm-consultation__panel"
-        aria-label="دریافت مشاوره رایگان کافه معدن"
+        aria-label="دریافت مشاوره رایگان کافه سنگ"
       >
         <div
           className="cm-consultation__ornament"

@@ -1,15 +1,17 @@
-.aboutus_page{
+
+.aboutus_page {
+    width: 100%;
     height: auto;
     padding-top: 5rem;
+    overflow: hidden;
+    box-sizing: border-box;
 }
-
-
 
 .aboutus-hero {
     width: 100%;
     min-height: 380px;
     background: #F7F3EB;
-    padding: 20px 3%;
+    padding: 35px 3%;
     box-sizing: border-box;
     position: relative;
     overflow: hidden;
@@ -21,9 +23,9 @@
     margin: auto;
 
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 25px;
+    gap: clamp(20px, 3vw, 45px);
 
     direction: rtl;
 }
@@ -35,6 +37,7 @@
     flex-direction: column;
     gap: 15px;
     min-width: 0;
+    width: 100%;
     text-align: right;
 }
 
@@ -46,7 +49,7 @@
 
 .aboutus-small-title {
     color: #A66B42;
-    font-size: 15px;
+    font-size: clamp(12px, 1.1vw, 15px);
     font-weight: 700;
     position: relative;
     padding: 0 1.5rem;
@@ -58,7 +61,7 @@
     content: "";
     position: absolute;
     top: 50%;
-    width: 45px;
+    width: clamp(20px, 3vw, 45px);
     height: 2px;
     background: #D5A45B;
 }
@@ -72,10 +75,12 @@
 }
 
 .aboutus-heading h2 {
-    font-size: clamp(25px, 3vw, 40px);
+    font-size: clamp(23px, 3vw, 40px);
     font-weight: 900;
     color: #201C19;
+    line-height: 1.5;
     margin: 8px 0 0;
+    overflow-wrap: anywhere;
 }
 
 /* DESCRIPTION */
@@ -85,6 +90,7 @@
     align-items: stretch;
     gap: 12px;
     width: 100%;
+    min-width: 0;
 }
 
 .aboutus-blue-line {
@@ -99,7 +105,7 @@
     flex: 1;
     min-width: 0;
     margin: 0;
-    font-size: 14px;
+    font-size: clamp(12px, 1.05vw, 14px);
     line-height: 2;
     font-weight: 500;
     color: #38332F;
@@ -114,6 +120,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 9px;
     margin-top: 12px;
+    width: 100%;
 }
 
 .aboutus-stat-card {
@@ -125,7 +132,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: clamp(5px, 1vw, 15px);
 
     padding: 8px;
     box-sizing: border-box;
@@ -139,19 +146,21 @@
 }
 
 .aboutus-stat-card strong {
-    font-size: 15px;
+    font-size: clamp(11px, 1.1vw, 15px);
     font-weight: 900;
     color: #29231F;
+    overflow-wrap: anywhere;
 }
 
 .aboutus-stat-card span {
-    font-size: 11px;
+    font-size: clamp(9px, 0.85vw, 11px);
     font-weight: 600;
     color: #51483F;
+    overflow-wrap: anywhere;
 }
 
 .stat-icon {
-    font-size: 25px;
+    font-size: clamp(18px, 2vw, 25px);
     color: #B88743;
     flex-shrink: 0;
 }
@@ -160,7 +169,7 @@
 
 .aboutus-left-info {
     width: 100%;
-    height: 310px;
+    height: clamp(230px, 28vw, 380px);
     min-width: 0;
     overflow: hidden;
     border-radius: 45px 15px 45px 15px;
@@ -181,12 +190,9 @@
     display: block;
 }
 
-
 /* =========================
    ABOUT US MOTION
 ========================= */
-
-/* Initial State */
 
 .aboutus-heading,
 .aboutus-description,
@@ -241,7 +247,8 @@
     transform: translateY(25px);
     transition:
         opacity 0.7s ease,
-        transform 0.7s cubic-bezier(.2,.8,.2,1);
+        transform 0.7s cubic-bezier(.2,.8,.2,1),
+        box-shadow 0.3s ease;
 }
 
 .aboutus-hero.is-visible .aboutus-stat-card {
@@ -296,21 +303,272 @@
 
 /* Stat Card Hover */
 
-.aboutus-stat-card {
-    transition:
-        opacity 0.7s ease,
-        transform 0.7s cubic-bezier(.2,.8,.2,1),
-        box-shadow 0.3s ease;
-}
-
 .aboutus-stat-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 25px rgba(0,0,0,0.08);
 }
 
-/* Accessibility */
+/* =========================
+   LARGE TABLETS
+========================= */
+
+@media (max-width: 1100px) {
+
+    .aboutus-hero {
+        padding: 35px 4%;
+    }
+
+    .aboutus-info {
+        gap: 25px;
+    }
+
+    .aboutus-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .aboutus-stat-card {
+        min-height: 65px;
+    }
+
+    .aboutus-stat-card strong {
+        font-size: 14px;
+    }
+
+    .aboutus-stat-card span {
+        font-size: 11px;
+    }
+
+    .aboutus-left-info {
+        height: 320px;
+    }
+}
+
+/* =========================
+   TABLETS
+========================= */
+
+@media (max-width: 768px) {
+
+    .aboutus_page {
+        padding-top: 4rem;
+    }
+
+    .aboutus-hero {
+        padding: 35px 5%;
+        min-height: auto;
+    }
+
+    .aboutus-info {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .aboutus-left-info {
+        grid-row: 1;
+        width: 100%;
+        height: clamp(230px, 45vw, 340px);
+        border-radius: 35px 12px 35px 12px;
+    }
+
+    .aboutus-right-info {
+        grid-row: 2;
+        gap: 18px;
+    }
+
+    .aboutus-heading {
+        width: 100%;
+    }
+
+    .aboutus-heading h2 {
+        font-size: clamp(25px, 5vw, 35px);
+    }
+
+    .aboutus-small-title {
+        right: 2rem;
+    }
+
+    .aboutus-description p {
+        font-size: 14px;
+        line-height: 2.1;
+    }
+
+    .aboutus-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .aboutus-stat-card {
+        min-height: 75px;
+        gap: 12px;
+    }
+
+    .aboutus-stat-card strong {
+        font-size: 14px;
+    }
+
+    .aboutus-stat-card span {
+        font-size: 11px;
+    }
+
+    .stat-icon {
+        font-size: 23px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .aboutus_page {
+        padding-top: 3.5rem;
+    }
+
+    .aboutus-hero {
+        padding: 25px 16px;
+    }
+
+    .aboutus-info {
+        gap: 23px;
+    }
+
+    .aboutus-left-info {
+        height: 230px;
+        border-radius: 25px 10px 25px 10px;
+    }
+
+    .aboutus-right-info {
+        gap: 15px;
+    }
+
+    .aboutus-heading h2 {
+        font-size: 25px;
+        line-height: 1.7;
+    }
+
+    .aboutus-small-title {
+        font-size: 12px;
+        right: 1rem;
+        padding: 0 1rem;
+    }
+
+    .aboutus-small-title::before,
+    .aboutus-small-title::after {
+        width: 22px;
+    }
+
+    .aboutus-description {
+        gap: 9px;
+    }
+
+    .aboutus-description p {
+        font-size: 12px;
+        line-height: 2.2;
+        text-align: right;
+    }
+
+    .aboutus-blue-line {
+        width: 3px;
+        min-width: 3px;
+    }
+
+    .aboutus-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-top: 8px;
+    }
+
+    .aboutus-stat-card {
+        min-height: 68px;
+        padding: 8px 5px;
+        gap: 7px;
+        border-radius: 10px;
+    }
+
+    .aboutus-stat-card strong {
+        font-size: 12px;
+    }
+
+    .aboutus-stat-card span {
+        font-size: 9px;
+        line-height: 1.6;
+    }
+
+    .stat-icon {
+        font-size: 19px;
+    }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 360px) {
+
+    .aboutus-hero {
+        padding: 20px 12px;
+    }
+
+    .aboutus-left-info {
+        height: 195px;
+    }
+
+    .aboutus-heading h2 {
+        font-size: 22px;
+    }
+
+    .aboutus-description p {
+        font-size: 11px;
+    }
+
+    .aboutus-stat-card {
+        min-height: 62px;
+        gap: 5px;
+        padding: 6px 4px;
+    }
+
+    .aboutus-stat-card strong {
+        font-size: 11px;
+    }
+
+    .aboutus-stat-card span {
+        font-size: 8px;
+    }
+
+    .stat-icon {
+        font-size: 17px;
+    }
+}
+
+/* =========================
+   LARGE SCREENS
+========================= */
+
+@media (min-width: 1600px) {
+
+    .aboutus-hero {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .aboutus-info {
+        max-width: 1550px;
+        gap: 55px;
+    }
+
+    .aboutus-left-info {
+        height: 400px;
+    }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
+
     .aboutus-hero *,
     .aboutus-hero *::before,
     .aboutus-hero *::after {

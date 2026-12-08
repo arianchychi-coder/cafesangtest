@@ -23,7 +23,7 @@ function AboutusdescBanner() {
                 }}
               >
 
-                <h2>بنیان‌گذار کافه معدن</h2>
+                <h2>بنیان‌گذار کافه سنگ</h2>
 
                 <motion.span
                   className="aboutusdesc-name"

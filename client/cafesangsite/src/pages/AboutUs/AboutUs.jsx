@@ -9,6 +9,7 @@ import MiningPlatforms from "./MiningPlatforms/MiningPlatforms"
 import React, { useEffect, useRef } from "react";
 import MiningHoldingBanner from "./MiningHoldingBanner/MiningHoldingBanner"
 import AboutusdescBanner from "./AbouyusdescBanner/AboutusdescBanner"
+import CeoProfileSection from "./AboutusdescDaugterBanner/CeoProfileSection"
 
 function AboutUs() {
 
@@ -60,7 +61,7 @@ useEffect(() => {
                     درباره ما
                 </span>
 
-                <h2>درباره کافه معدن</h2>
+                <h2>درباره کافه سنگ</h2>
             </div>
 
             <div className="aboutus-description">
@@ -121,7 +122,7 @@ useEffect(() => {
         <div className="aboutus-left-info">
             <img
                 src="/images/mining-consultant.jpg"
-                alt="معدن و فعالیت‌های معدنی کافه معدن"
+                alt="معدن و فعالیت‌های معدنی کافه سنگ"
             />
         </div>
 
@@ -134,6 +135,8 @@ useEffect(() => {
 <MiningHoldingBanner/>
 
 <AboutusdescBanner/>
+
+<CeoProfileSection/>
 
 <ConsultationBanner/>
 

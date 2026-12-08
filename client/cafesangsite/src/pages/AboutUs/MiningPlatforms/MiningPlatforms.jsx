@@ -15,7 +15,7 @@ const sections = [
   {
     title: "معدن داد",
     description:
-      "پلتفرم حقوقی کافه معدن شامل قراردادهای عمومی و تخصصی، خدمات ثبت معدن، اخذ مجوزها، داوری و همراهی وکیل متخصص در جلسات قرارداد.",
+      "پلتفرم حقوقی کافه سنگ شامل قراردادهای عمومی و تخصصی، خدمات ثبت معدن، اخذ مجوزها، داوری و همراهی وکیل متخصص در جلسات قرارداد.",
     icon: "fa-solid fa-scale-balanced",
     image: "/images/mining-law.jpg",
     className: "law"
@@ -82,7 +82,7 @@ const MiningSections = () => {
           <span className="heading-line"></span>
 
           <h2>
-            پلتفرم کافه معدن از ۴ بخش مختلف تشکیل شده است
+            پلتفرم کافه سنگ از ۴ بخش مختلف تشکیل شده است
           </h2>
 
           <span className="heading-line"></span>

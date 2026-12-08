@@ -4,6 +4,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import FilterSidebar from "./slidebarproducts/FilterSidebar";
 import "./Products.css";
 
+import { useNavigate } from "react-router-dom";
+
 import {
   FiMenu,
   FiCheck,
@@ -17,6 +19,7 @@ import Footer from "../../componnets/Footer/Footer";
 import ConsultationBanner from "../AboutUs/ConsultationBanner/ConsultationBanner";
 
 function Products() {
+  const navigate = useNavigate()
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSelected] = useState("پیش‌فرض");
 
@@ -266,7 +269,7 @@ useEffect(() => {
               </div>
 
               {/* Products */}
-              <div className="products-products-box">
+              <div className="products-products-box" onClick={()=>navigate("/stonproductsdetails")}>
 
                 <AnimatePresence mode="wait">
 
