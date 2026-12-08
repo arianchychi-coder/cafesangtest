@@ -444,5 +444,5 @@ const currentPath = location.pathname;
     </header>
   );
 };
-
+ 
 export default Navbar;
